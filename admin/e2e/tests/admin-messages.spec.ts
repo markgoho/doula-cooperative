@@ -1,6 +1,6 @@
 import { test } from '../fixtures/admin-auth.fixture';
 import { expect } from '@playwright/test';
-import type { Message } from '../../src/app/admin/admin.types';
+import type { Message } from '../../src/lib/types/admin.types';
 
 /**
  * E2E tests for admin messages page
@@ -79,7 +79,7 @@ test.describe('Admin Messages Page', () => {
 
   test('admin views single message details', async ({ authenticatedAdminPage }) => {
     const messageId = 'message-1';
-    const firstMessage = mockMessages[0]!;
+    const firstMessage = mockMessages[0];
 
     // Mock the list endpoint for navigation
     await authenticatedAdminPage.route('**/api/admin/messages?*', async (route) => {

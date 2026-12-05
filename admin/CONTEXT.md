@@ -1,6 +1,6 @@
 # Admin App
 
-Angular app for cooperative administration (members, unclaimed profiles, match requests, messages, analytics). Served at `admin.doulacooperative.com`.
+SvelteKit app (static SPA, ADR 0006) for cooperative administration (members, unclaimed profiles, match requests, messages, analytics). Served at `admin.doulacooperative.com`.
 
 ## Language
 

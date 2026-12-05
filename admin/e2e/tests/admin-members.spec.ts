@@ -4,7 +4,7 @@ import { AdminMembersPage } from '../pages/admin-members.page';
 import type {
   ApiListMembersResponse,
   ApiMemberResponse,
-} from '../../src/app/api-types/members-api.types';
+} from '../../src/lib/api-types/members-api.types';
 
 /**
  * Mock data for testing admin members list page.

@@ -5,7 +5,7 @@ import type {
   MatchRequestLocationsResponse,
   MemberSignupsResponse,
   TopPagesResponse,
-} from '../../src/app/admin/api-types/analytics-api.types';
+} from '../../src/lib/api-types/analytics-api.types';
 
 const mockSignups: MemberSignupsResponse = {
   days: [
@@ -22,9 +22,7 @@ const mockCostOffset: CostOffsetRateResponse = {
 };
 
 const mockLocations: MatchRequestLocationsResponse = {
-  locations: [
-    { zip: '14620', city: 'Rochester', state: 'NY', lat: 43.13, lng: -77.61, count: 5 },
-  ],
+  locations: [{ zip: '14620', city: 'Rochester', state: 'NY', lat: 43.13, lng: -77.61, count: 5 }],
   unmapped: 2,
 };
 
@@ -77,9 +75,7 @@ test.describe('Admin Analytics Page', () => {
     await authenticatedAdminPage.goto('/analytics');
 
     await expect(authenticatedAdminPage.getByRole('heading', { name: 'Analytics' })).toBeVisible();
-    await expect(
-      authenticatedAdminPage.getByRole('heading', { name: 'Membership' }),
-    ).toBeVisible();
+    await expect(authenticatedAdminPage.getByRole('heading', { name: 'Membership' })).toBeVisible();
     await expect(
       authenticatedAdminPage.getByRole('heading', { name: 'Match Requests' }),
     ).toBeVisible();
@@ -127,9 +123,7 @@ test.describe('Admin Analytics Page', () => {
 
     await authenticatedAdminPage.goto('/analytics');
 
-    await expect(
-      authenticatedAdminPage.getByText('Failed to load member signups.'),
-    ).toBeVisible();
+    await expect(authenticatedAdminPage.getByText('Failed to load member signups.')).toBeVisible();
     // Other cards still load
     await expect(
       authenticatedAdminPage.getByText('selected a Cost Offset in the last 30 days'),
@@ -146,7 +140,9 @@ test.describe('Admin Analytics Page', () => {
 
     await authenticatedAdminPage.goto('/analytics');
 
-    await expect(authenticatedAdminPage.getByText('Failed to load cost offset data.')).toBeVisible();
+    await expect(
+      authenticatedAdminPage.getByText('Failed to load cost offset data.'),
+    ).toBeVisible();
     await expect(authenticatedAdminPage.locator('.bar-chart')).toBeVisible();
     await expect(authenticatedAdminPage.getByText('Home')).toBeVisible();
   });

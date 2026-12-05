@@ -1,7 +1,7 @@
 import { test } from '../fixtures/admin-auth.fixture';
 import { expect } from '@playwright/test';
-import type { ApiMemberResponse } from '../../src/app/api-types/members-api.types';
-import type { ProfileData } from '../../src/app/types/profile-data';
+import type { ApiMemberResponse } from '../../src/lib/api-types/members-api.types';
+import type { ProfileData } from '../../src/lib/types/profile-data';
 import { AdminMemberDetailPage } from '../pages/admin-member-detail.page';
 
 /**
@@ -192,10 +192,7 @@ test.describe('Admin Member Detail Page', () => {
     const editProfileLink = profileSection.getByRole('link', { name: 'Edit Profile' });
 
     await expect(editProfileLink).toBeVisible();
-    await expect(editProfileLink).toHaveAttribute(
-      'href',
-      '/members/test-member-123/profile/edit',
-    );
+    await expect(editProfileLink).toHaveAttribute('href', '/members/test-member-123/profile/edit');
 
     const publicProfileLink = authenticatedAdminPage
       .getByText('Has Profile:')

@@ -1,6 +1,6 @@
 import { test } from '../fixtures/admin-auth.fixture';
 import { expect } from '@playwright/test';
-import type { MatchRequest } from '../../src/app/admin/admin.types';
+import type { MatchRequest } from '../../src/lib/types/admin.types';
 
 /**
  * E2E tests for admin match requests page

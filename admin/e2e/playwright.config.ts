@@ -34,7 +34,7 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: 'cd admin && ng serve --port 4201 --configuration=e2e',
+      command: 'cd admin && E2E=1 bun run dev',
       cwd: rootDirectory,
       url: 'http://localhost:4201',
       reuseExistingServer: !process.env['CI'],

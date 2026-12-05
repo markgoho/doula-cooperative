@@ -3,7 +3,7 @@ import { expect } from '@playwright/test';
 import type {
   ApiUnclaimedProfileResponse,
   ApiListUnclaimedProfilesResponse,
-} from '../../src/app/admin/api-types/admin-unclaimed-profiles-api.types';
+} from '../../src/lib/api-types/admin-unclaimed-profiles-api.types';
 import { AdminUnclaimedProfileDetailPage } from '../pages/admin-unclaimed-profile-detail.page';
 import { AdminUnclaimedPage } from '../pages/admin-unclaimed.page';
 
@@ -157,7 +157,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   test('admin views unclaimed profile details with proper data display', async ({
     authenticatedAdminPage,
   }) => {
-    const mockProfile = mockUnclaimedProfiles[0]!;
+    const mockProfile = mockUnclaimedProfiles[0];
 
     // Mock GET single profile (email in path is URL-encoded)
     await authenticatedAdminPage.route(
@@ -217,7 +217,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('admin deletes unclaimed profile with confirmation', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
 
     let wasDeleteRequested = false;
 
@@ -276,7 +276,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   test('admin cancels profile deletion when rejecting confirmation', async ({
     authenticatedAdminPage,
   }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
 
     let wasDeleteRequested = false;
 
@@ -333,7 +333,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('handles profile deletion error with error message', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
 
     // Mock GET and DELETE with error response
     await authenticatedAdminPage.route(
@@ -384,7 +384,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('update email button visible for unclaimed profile', async ({ authenticatedAdminPage }) => {
-    const bobProfile = mockUnclaimedProfiles[1]!;
+    const bobProfile = mockUnclaimedProfiles[1];
 
     await authenticatedAdminPage.route(
       '**/api/admin/unclaimed-profiles/bob.unclaimed@example.com',
@@ -407,7 +407,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('admin updates email successfully', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
     let wasPatchRequested = false;
 
     await authenticatedAdminPage.route(
@@ -482,7 +482,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('handles update email failure with error message', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
 
     await authenticatedAdminPage.route(
       '**/api/admin/unclaimed-profiles/bob.unclaimed@example.com',
@@ -523,7 +523,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('admin cancels update email form', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[1]!; // Bob
+    const mockProfile = mockUnclaimedProfiles[1]; // Bob
 
     await authenticatedAdminPage.route(
       '**/api/admin/unclaimed-profiles/bob.unclaimed@example.com',
@@ -556,7 +556,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('admin sets profile to draft successfully', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[0]!;
+    const mockProfile = mockUnclaimedProfiles[0];
     let wasDraftRequested = false;
 
     await authenticatedAdminPage.route(
@@ -609,7 +609,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   test('admin sees rebuild warning after setting profile to draft', async ({
     authenticatedAdminPage,
   }) => {
-    const mockProfile = mockUnclaimedProfiles[0]!;
+    const mockProfile = mockUnclaimedProfiles[0];
 
     await authenticatedAdminPage.route(
       '**/api/admin/unclaimed-profiles/alice.unclaimed@example.com',
@@ -666,7 +666,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('admin cancels draft confirmation dialog', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[0]!;
+    const mockProfile = mockUnclaimedProfiles[0];
     let wasDraftRequested = false;
 
     await authenticatedAdminPage.route(
@@ -722,7 +722,7 @@ test.describe('Admin Unclaimed Profiles', () => {
   });
 
   test('handles draft failure with error message', async ({ authenticatedAdminPage }) => {
-    const mockProfile = mockUnclaimedProfiles[0]!;
+    const mockProfile = mockUnclaimedProfiles[0];
 
     await authenticatedAdminPage.route(
       '**/api/admin/unclaimed-profiles/alice.unclaimed@example.com',

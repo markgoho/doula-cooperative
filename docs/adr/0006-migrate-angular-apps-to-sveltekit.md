@@ -24,3 +24,11 @@ We are moving all our applications off Angular. Both apps will be rewritten in *
 - CLAUDE.md, `admin/CONTEXT.md`, `members/CONTEXT.md`, `CONTEXT-MAP.md` and the Angular-specific guidance (`members/RESOURCE_PATTERN.md`, zoneless test migration) must be updated as each app cuts over.
 - Angular-only work in flight (e.g. the zoneless test migration) stops for an app once its rewrite begins.
 - Functions APIs, Firestore rules and the Hugo site are unaffected.
+
+## Admin cutover (2026-12-05)
+
+The Admin app cut over: `admin/` is now the SvelteKit app (built to `admin/build`), and the Angular source is gone. The existing E2E suite passed (33 passed, 1 skipped as before), with page objects switched from Angular component tags to CSS classes. Deviations from the plan above, decided during the port:
+
+- **Guards are a component, not load functions:** an `AuthGate` in the `(app)` and `(auth)` group layouts reacts to the `Session` (pattern from troop-813's hq). Pages get dependencies from context (`getAdmin()`) and pass API objects to feature components as props, so specs use fakes instead of module mocks.
+- **List caches dropped:** Angular's root state services cached each list across navigation. The Svelte lists reload on every visit, so detail pages don't need to invalidate them. Analytics keeps a session-long cache, because its top-pages call is metered.
+- **Behaviour fixes in the port:** a failed profile save now shows an error (Angular reported success); the tags-required check that could never fail is gone; profile Retry now refetches.

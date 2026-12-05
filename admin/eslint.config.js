@@ -1,92 +1,48 @@
-// @ts-check
-import eslint from '@eslint/js';
-import angular from 'angular-eslint';
-import unicorn from 'eslint-plugin-unicorn';
-import { defineConfig } from 'eslint/config';
-import tseslint from 'typescript-eslint';
+import prettier from 'eslint-config-prettier';
+import path from 'node:path';
+import js from '@eslint/js';
+import svelte from 'eslint-plugin-svelte';
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
+import globals from 'globals';
+import ts from 'typescript-eslint';
 
-export default defineConfig([
+const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
+
+export default defineConfig(
+  includeIgnoreFile(gitignorePath),
+  js.configs.recommended,
+  ts.configs.recommendedTypeChecked,
+  svelte.configs.recommended,
+  prettier,
+  svelte.configs.prettier,
   {
-    files: ['**/*.ts'],
-    ...eslint.configs.recommended,
+    languageOptions: {
+      parserOptions: { projectService: true },
+      globals: { ...globals.browser, ...globals.node },
+    },
+    rules: {
+      // typescript-eslint strongly recommend that you do not use the no-undef lint rule on TypeScript projects.
+      // see: https://typescript-eslint.io/troubleshooting/faqs/eslint/#i-get-errors-from-the-no-undef-rule-about-global-variables-not-being-defined-even-though-there-are-no-typescript-errors
+      'no-undef': 'off',
+    },
   },
-  ...tseslint.configs.recommended.map((config) => ({
-    ...config,
-    files: ['**/*.ts'],
-  })),
-  ...tseslint.configs.stylistic.map((config) => ({
-    ...config,
-    files: ['**/*.ts'],
-  })),
-  ...angular.configs.tsRecommended.map((config) => ({
-    ...config,
-    files: ['**/*.ts'],
-  })),
   {
-    files: ['**/*.ts'],
+    files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
     languageOptions: {
       parserOptions: {
         projectService: true,
-        tsconfigRootDir: import.meta.dirname,
+        extraFileExtensions: ['.svelte'],
+        parser: ts.parser,
       },
     },
-    plugins: {
-      unicorn,
-    },
-    processor: angular.processInlineTemplates,
-    rules: {
-      ...unicorn.configs.recommended.rules,
-      // Allow arrow functions in computed signals and similar reactive contexts
-      'unicorn/consistent-function-scoping': [
-        'error',
-        {
-          checkArrowFunctions: false,
-        },
-      ],
-      'unicorn/no-useless-undefined': ['error', { checkArguments: false }],
-      // Angular has its own member ordering conventions (inject → signals → lifecycle)
-      'unicorn/consistent-class-member-order': 'off',
-      // destroyRef = inject(DestroyRef) is the standard Angular DI pattern
-      'unicorn/no-non-function-verb-prefix': 'off',
-      '@angular-eslint/directive-selector': [
-        'error',
-        {
-          type: 'attribute',
-          prefix: 'app',
-          style: 'camelCase',
-        },
-      ],
-      '@angular-eslint/component-selector': [
-        'error',
-        {
-          type: ['element', 'attribute'],
-          prefix: 'app',
-          style: 'kebab-case',
-        },
-      ],
-    },
   },
   {
-    // False positive: vi.fn(function (this: Type) {...}) is a valid typed function context
-    files: ['**/*.spec.ts', '**/*.integration.spec.ts'],
-    rules: {
-      'unicorn/no-this-outside-of-class': 'off',
-    },
+    files: ['**/*.ts', '**/*.svelte'],
+    rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
   {
-    // Angular lazy-loaded route configs must use .then(m => m.Component) — cannot await
-    // inside a Routes array literal, so prefer-await is a false positive here.
-    files: ['**/*.routes.ts'],
-    rules: {
-      'unicorn/prefer-await': 'off',
-    },
+    // Fakes and specs stand in for async APIs with sync bodies.
+    files: ['**/*.spec.ts', 'src/lib/testing/**'],
+    rules: { '@typescript-eslint/require-await': 'off' },
   },
-  ...angular.configs.templateRecommended.map((config) => ({
-    ...config,
-    files: ['**/*.html'],
-  })),
-  ...angular.configs.templateAccessibility.map((config) => ({
-    ...config,
-    files: ['**/*.html'],
-  })),
-]);
+);

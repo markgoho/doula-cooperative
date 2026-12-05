@@ -13,6 +13,7 @@ export default defineConfig([
       ".firebase/**",
       ".angular/**",
       "members/**",
+      "admin/**",
       "firebase-debug.log",
       "firestore-debug.log",
       "functions/lib/**",

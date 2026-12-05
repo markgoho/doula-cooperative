@@ -59,7 +59,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: admin-build
-          path: admin/dist/admin/browser
+          path: admin/build
           retention-days: 1
 
   e2e:
@@ -104,7 +104,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: admin-build
-          path: admin/dist/admin/browser
+          path: admin/build
       - name: Deploy to Firebase
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

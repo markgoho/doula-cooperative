@@ -1,7 +1,0 @@
-{
-  "/api": {
-    "target": "https://doula-coop-admin.web.app",
-    "secure": true,
-    "changeOrigin": true
-  }
-}

@@ -622,7 +622,7 @@
     },
     {
       "target": "admin-site",
-      "public": "admin/dist/admin/browser",
+      "public": "admin/build",
       "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
       "rewrites": [
         {

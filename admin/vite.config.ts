@@ -19,14 +19,25 @@ const apiFunctions: Record<string, string> = {
   '/api/profiles': 'profilesApi',
 };
 
-const proxy = Object.fromEntries(
+const emulatorProxy = Object.fromEntries(
   Object.entries(apiFunctions).map(([route, fn]) => [
     route,
     { target: `${functionsBase}/${fn}`, changeOrigin: true, secure: false },
   ]),
 );
 
-export default defineConfig({
+function devProxy(mode: string) {
+  // E2E mocks every API call with page.route(), so it opts out of the proxy.
+  if (process.env['E2E']) return {};
+  if (mode === 'prod') {
+    return {
+      '/api': { target: 'https://doula-coop-admin.web.app', changeOrigin: true, secure: true },
+    };
+  }
+  return emulatorProxy;
+}
+
+export default defineConfig(({ mode }) => ({
   plugins: [
     sveltekit({
       compilerOptions: {
@@ -44,11 +55,13 @@ export default defineConfig({
       scss: { loadPaths: [repoRoot] },
     },
   },
+  // `vite dev --mode prod` (start:prod): production Auth, and /api proxied to the
+  // deployed admin site, which rewrites it to the live Functions.
+  define: mode === 'prod' ? { 'import.meta.env.VITE_USE_PRODUCTION': JSON.stringify('true') } : {},
   server: {
-    port: 4202,
+    port: 4201,
     strictPort: true,
-    // E2E mocks every API call with page.route(), so it opts out of the proxy.
-    proxy: process.env['E2E'] ? {} : proxy,
+    proxy: devProxy(mode),
   },
   test: {
     expect: { requireAssertions: true },
@@ -56,4 +69,4 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.ts'],
     setupFiles: ['./src/test-setup.ts'],
   },
-});
+}));
