@@ -76,6 +76,12 @@
           @if (v.sentAt) {
             <p class="sent" role="status">You reached out {{ v.sentAt }}.</p>
           }
+          @if (uncopiedOutreach(); as uncopied) {
+            <div class="uncopied" role="alert">
+              <p>{{ uncopied.warning }}</p>
+              <p class="uncopied-message">{{ uncopied.message }}</p>
+            </div>
+          }
         </section>
         <app-referral-outcome-control
           [referralId]="v.referral.id"

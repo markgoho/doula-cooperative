@@ -1,4 +1,5 @@
 import { ERROR_IDS } from "../../constants/error-ids.js";
+import { MEMBERS_APP_URL } from "../../constants/urls.js";
 import { HttpError } from "../../shared-api/errors/http-error.js";
 import type { AuthService } from "../../shared-api/services/auth/interface.js";
 import type { EmailServiceInterface } from "../../shared-api/services/email/index.js";
@@ -11,7 +12,9 @@ import { REFERRAL_PORTAL_DENIAL } from "../access/referral-portal-denial.js";
 import { resolveReferralPortalAccess } from "../access/resolve-referral-portal-access.js";
 import type { SendOutreachResponse } from "../schemas/referral-schemas.js";
 import { summarizeMemberResponses } from "../schemas/summarize-member-responses.js";
+import { toFirstName } from "../schemas/to-first-name.js";
 import type { MemberService } from "../services/member/interface.js";
+import { buildOutreachCopyEmail } from "../services/outreach/build-outreach-copy-email.js";
 import { buildOutreachEmail } from "../services/outreach/build-outreach-email.js";
 import type {
   OutreachReservation,
@@ -62,6 +65,9 @@ const RESERVATION_CONFLICTS: Record<
     code: "OUTREACH_IN_PROGRESS",
   },
 };
+
+const COPY_NOT_SENT_WARNING =
+  "Your Outreach was sent, but we couldn't email you a copy. Save your message from this page if you want to keep it.";
 
 /** Tries at recording an accepted Outreach before reporting a failure. */
 const RECORD_ATTEMPTS = 3;
@@ -249,9 +255,48 @@ export async function sendOutreachLogic({
       return OUTREACH_ERRORS.recordFailed;
     }
 
+    // The Outreach is sent and recorded: a failed copy must not look retryable.
+    let wasCopySent = false;
+    try {
+      if (memberEmail === "") throw new Error("Member has no email address");
+      await outreachService.sendOutreachEmail(
+        {
+          message: buildOutreachCopyEmail({
+            outreachEmail: email,
+            memberEmail,
+            requesterFirstName: toFirstName(document.name),
+            referralUrl: `${MEMBERS_APP_URL}/referrals/open/${encodeURIComponent(requestId)}`,
+          }),
+        },
+        logger,
+      );
+      wasCopySent = true;
+    } catch (error) {
+      logger.error("Outreach sent but the Member's copy was not", {
+        errorId: ERROR_IDS.API_MEMBER_OUTREACH_COPY_FAILED,
+        error,
+        errorMessage: error instanceof Error ? error.message : "Unknown error",
+        memberId,
+        requestId,
+      });
+      await sendAdminFailureNotification({
+        subject: `Outreach copy not sent to ${memberEmail || memberId}`,
+        title: "Outreach copy not sent",
+        description: `This Member's Outreach on Referral ${requestId} reached the requester and was recorded, but their own copy of the message was not emailed. The message body is not stored, so it can't be resent; let the Member know if needed.`,
+        email: memberEmail,
+        memberId,
+        failures: ["Member's copy of the Outreach email"],
+        errorId: ERROR_IDS.API_MEMBER_OUTREACH_COPY_FAILED,
+        emailService,
+        logger,
+      });
+    }
+
     set.status = 201;
     return {
       outreach: { sentAt: sentAt.toISOString() },
+      copySent: wasCopySent,
+      ...(!wasCopySent && { warning: COPY_NOT_SENT_WARNING }),
       contact: {
         fullName: document.name,
         email: document.email,

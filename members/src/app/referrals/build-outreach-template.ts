@@ -18,7 +18,7 @@ export function buildOutreachTemplate(
   const services = formatServices(referral.services).toLowerCase();
   const support = services ? `${services} support` : 'doula support';
   const dueDate = formatDueDate(referral.estimatedDueDate);
-  const timing = dueDate ? ` around ${dueDate}` : '';
+  const timing = dueDate ? `, with a due date around ${dueDate},` : '';
   const request = `I saw your request for ${support}${timing} and I'd love to talk about how I can help.`;
 
   const profile = sender.profileUrl

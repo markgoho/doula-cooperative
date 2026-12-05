@@ -67,6 +67,8 @@ interface ErrorBody {
 interface SuccessBody {
   outreach: { sentAt: string };
   contact: { fullName: string; email: string; phone: string };
+  copySent: boolean;
+  warning?: string;
 }
 
 function setup({
@@ -82,6 +84,7 @@ function setup({
   reservation = "reserved",
   profileUrl,
   sendFails = false,
+  copyFails = false,
   recordFailures = 0,
   unexpectedError = false,
 }: {
@@ -97,19 +100,24 @@ function setup({
   reservation?: OutreachReservation;
   profileUrl?: string;
   sendFails?: boolean;
+  /** The second send, the Member's copy, is rejected. */
+  copyFails?: boolean;
   /** How many record attempts fail before one succeeds. */
   recordFailures?: number;
   unexpectedError?: boolean;
 } = {}) {
+  let sendCalls = 0;
   const mockSendOutreachEmail = mock<
     (parameters: {
       message: EmailMessage;
     }) => Promise<{ mailgunMessageId: string }>
-  >(() =>
-    sendFails
+  >(() => {
+    sendCalls += 1;
+    const shouldFail = sendCalls === 1 ? sendFails : copyFails;
+    return shouldFail
       ? Promise.reject(new Error("Mailgun rejected the message"))
-      : Promise.resolve({ mailgunMessageId: "<mailgun-123@example.com>" }),
-  );
+      : Promise.resolve({ mailgunMessageId: "<mailgun-123@example.com>" });
+  });
   const mockReserve = mock(() => Promise.resolve(reservation));
   let recordCalls = 0;
   const mockRecord = mock<OutreachService["recordOutreach"]>(() => {
@@ -174,6 +182,12 @@ function setup({
     return parameters.message;
   }
 
+  function copyEmail(): EmailMessage {
+    const [parameters] = mockSendOutreachEmail.mock.calls[1] ?? [];
+    if (!parameters) throw new Error("No copy of the Outreach was sent");
+    return parameters.message;
+  }
+
   return {
     testApp,
     request,
@@ -183,6 +197,7 @@ function setup({
     mockRelease,
     mockAdminEmail,
     sentEmail,
+    copyEmail,
   };
 }
 
@@ -320,7 +335,7 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       });
       const response = await handleRequest(testApp, request);
       expect(response.status).toBe(201);
-      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(1);
+      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -360,7 +375,7 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       });
       const response = await handleRequest(testApp, request);
       expect(response.status).toBe(201);
-      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(1);
+      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(2);
     });
 
     it("lets a member reach out when other members already did", async () => {
@@ -386,7 +401,7 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       });
     });
 
-    it("emails the requester from the member via Doula Cooperative, Reply-To and BCC the member", async () => {
+    it("emails the requester from the member via Doula Cooperative, Reply-To the member, naming them in the subject", async () => {
       const { testApp, request, sentEmail } = setup();
       await handleRequest(testApp, request);
       const email = sentEmail();
@@ -394,9 +409,11 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
         '"Dana Doula via Doula Cooperative" <noreply@mg.doulacooperative.com>',
       );
       expect(email.to).toBe("jane@example.com");
-      expect(email.bcc).toBe("dana@example.com");
+      expect(email.bcc).toBeUndefined();
       expect(email["h:Reply-To"]).toBe("dana@example.com");
-      expect(email.subject).toBe("A doula from Rochester Doula Cooperative");
+      expect(email.subject).toBe(
+        "Dana Doula, a doula with the Rochester Doula Cooperative",
+      );
       expect(email.text).toContain("Hi Jane,\n\nI'd love to help.");
     });
 
@@ -427,9 +444,35 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       delete member.name;
       const { testApp, request, sentEmail } = setup({ member });
       await handleRequest(testApp, request);
-      expect(sentEmail().from).toBe(
+      const { from, subject } = sentEmail();
+      expect(from).toBe(
         '"Doula Cooperative" <noreply@mg.doulacooperative.com>',
       );
+      expect(subject).toBe("A doula from the Rochester Doula Cooperative");
+    });
+
+    it("emails the member a copy of exactly what the requester received, without contact details", async () => {
+      const { testApp, request, sentEmail, copyEmail } = setup();
+      const response = await handleRequest(testApp, request);
+      const body = (await response.json()) as SuccessBody;
+      expect(body.copySent).toBe(true);
+      expect(body.warning).toBeUndefined();
+
+      const copy = copyEmail();
+      expect(copy.to).toBe("dana@example.com");
+      expect(copy.from).toBe(
+        "Doula Cooperative <noreply@mg.doulacooperative.com>",
+      );
+      expect(copy.subject).toBe("Your copy: Outreach to Jane");
+      expect(copy.text).toContain(String(sentEmail().text));
+      expect(copy.text).toContain(
+        `https://members.doulacooperative.com/referrals/open/${REQUEST_ID}`,
+      );
+      for (const part of [copy.text, copy.html]) {
+        expect(part).not.toContain("jane@example.com");
+        expect(part).not.toContain("555-0100");
+        expect(part).not.toContain("Smith");
+      }
     });
 
     it("adds the published Doula Profile link when the message doesn't include it", async () => {
@@ -493,6 +536,31 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
     });
   });
 
+  describe("The member's copy is rejected", () => {
+    it("still succeeds with contact details, warns, never releases, and notifies the admins", async () => {
+      const {
+        testApp,
+        request,
+        mockSendOutreachEmail,
+        mockRecord,
+        mockRelease,
+        mockAdminEmail,
+      } = setup({ copyFails: true });
+      const response = await handleRequest(testApp, request);
+      expect(response.status).toBe(201);
+      const body = (await response.json()) as SuccessBody;
+      expect(body.contact.email).toBe("jane@example.com");
+      expect(body.copySent).toBe(false);
+      expect(body.warning).toContain("couldn't email you a copy");
+      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(2);
+      expect(mockRecord).toHaveBeenCalledTimes(1);
+      expect(mockRelease).not.toHaveBeenCalled();
+      expect(mockAdminEmail).toHaveBeenCalledTimes(1);
+      const [parameters] = mockAdminEmail.mock.calls[0] ?? [];
+      expect(parameters?.message.subject).toContain("Outreach copy not sent");
+    });
+  });
+
   describe("Recording fails after Mailgun accepted", () => {
     it("retries the write and succeeds when a later attempt works", async () => {
       const { testApp, request, mockRecord, mockSendOutreachEmail } = setup({
@@ -501,11 +569,18 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       const response = await handleRequest(testApp, request);
       expect(response.status).toBe(201);
       expect(mockRecord).toHaveBeenCalledTimes(3);
-      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(1);
+      // The Outreach once, then the member's copy.
+      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(2);
     });
 
-    it("returns 500 without revealing contact details and notifies the admins", async () => {
-      const { testApp, request, mockAdminEmail, mockRecord } = setup({
+    it("returns 500 without revealing contact details or sending a copy, and notifies the admins", async () => {
+      const {
+        testApp,
+        request,
+        mockAdminEmail,
+        mockRecord,
+        mockSendOutreachEmail,
+      } = setup({
         recordFailures: 3,
       });
       const response = await handleRequest(testApp, request);
@@ -515,6 +590,7 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       const body = JSON.parse(text) as ErrorBody;
       expect(body.code).toBe("OUTREACH_RECORD_FAILED");
       expect(text).not.toContain("jane@example.com");
+      expect(mockSendOutreachEmail).toHaveBeenCalledTimes(1);
       expect(mockAdminEmail).toHaveBeenCalledTimes(1);
       const [parameters] = mockAdminEmail.mock.calls[0] ?? [];
       expect(parameters?.message.subject).toContain(

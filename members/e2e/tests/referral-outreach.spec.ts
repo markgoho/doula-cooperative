@@ -36,6 +36,7 @@ const detail = {
 const sent = {
   outreach: { sentAt },
   contact: { fullName: 'Maya Lopez', email: 'maya@example.com', phone: '555-0100' },
+  copySent: true,
 };
 
 async function mockOutreach(page: Page, { failFirstSend = false } = {}) {

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { ReferralsService } from '../../services/referrals.service';
 import { buildOutreachTemplate } from '../build-outreach-template';
-import type { OutreachSender, ReferralDetail, SentOutreach } from '../referral.types';
+import type { ComposedOutreach, OutreachSender, ReferralDetail } from '../referral.types';
 
 /** Longest message the API accepts. */
 const MESSAGE_MAX_LENGTH = 5000;
@@ -34,8 +34,8 @@ export class ReferralOutreachComposer {
   referral = input.required<ReferralDetail>();
   sender = input.required<OutreachSender>();
 
-  /** Emits once the Outreach email was accepted. */
-  sent = output<SentOutreach>();
+  /** Emits once the Outreach email was accepted, with the message as sent. */
+  sent = output<ComposedOutreach>();
 
   private textarea = viewChild<ElementRef<HTMLTextAreaElement>>('textarea');
 
@@ -71,8 +71,9 @@ export class ReferralOutreachComposer {
     this.sending.set(true);
     this.sendError.set('');
     try {
-      const result = await this.referralsService.sendOutreach(this.referral().id, this.message());
-      this.sent.emit(result);
+      const message = this.message();
+      const result = await this.referralsService.sendOutreach(this.referral().id, message);
+      this.sent.emit({ ...result, message });
     } catch (error: unknown) {
       this.sendError.set(
         error instanceof Error ? error.message : "Your message wasn't sent. Please try again.",

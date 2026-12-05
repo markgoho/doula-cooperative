@@ -3,7 +3,6 @@ import type { EmailMessage } from "../../../shared-api/services/email/index.js";
 import { escapeHtml } from "../../../shared-api/utils/html-escape.js";
 
 const ORGANIZATION_NAME = "Rochester Doula Cooperative";
-const SUBJECT = `A doula from ${ORGANIZATION_NAME}`;
 
 /** Strip characters that could break or inject into the From header. */
 function toDisplayName(name: string): string {
@@ -13,8 +12,14 @@ function toDisplayName(name: string): string {
     .trim();
 }
 
-function formatFrom(memberName: string): string {
-  const displayName = toDisplayName(memberName);
+/** Names the doula, so several Outreach emails don't look alike. */
+function formatSubject(displayName: string): string {
+  return displayName
+    ? `${displayName}, a doula with the ${ORGANIZATION_NAME}`
+    : `A doula from the ${ORGANIZATION_NAME}`;
+}
+
+function formatFrom(displayName: string): string {
   const label = displayName
     ? `${displayName} via Doula Cooperative`
     : "Doula Cooperative";
@@ -34,9 +39,9 @@ function toHtmlParagraphs(text: string): string {
  * Build a Member's Outreach email to a requester.
  *
  * From "‹Member› via Doula Cooperative" at the no-reply address, Reply-To the
- * Member, BCC the Member (their only copy of the message). The body is the
- * Member's own message, plus their Doula Profile link when published and the
- * message doesn't already include it.
+ * Member, with the Member's name in the subject. The body is the Member's own
+ * message, plus their Doula Profile link when published and the message
+ * doesn't already include it. The Member's copy is a separate email.
  */
 export function buildOutreachEmail({
   memberName,
@@ -51,6 +56,7 @@ export function buildOutreachEmail({
   message: string;
   profileUrl: string | undefined;
 }): EmailMessage {
+  const displayName = toDisplayName(memberName);
   const body = message.trim();
   const profileLine =
     profileUrl && !body.includes(profileUrl)
@@ -74,11 +80,10 @@ export function buildOutreachEmail({
     .join("\n");
 
   return {
-    from: formatFrom(memberName),
+    from: formatFrom(displayName),
     to: requesterEmail,
-    bcc: memberEmail,
     "h:Reply-To": memberEmail,
-    subject: SUBJECT,
+    subject: formatSubject(displayName),
     text,
     html,
   };

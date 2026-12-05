@@ -140,3 +140,23 @@ dd {
   font-size: var(--step--1);
   margin: var(--space-s) 0 0;
 }
+
+.uncopied {
+  background: var(--color-error-soft);
+  border-radius: var(--border-radius-md);
+  color: var(--color-error);
+  margin-block-start: var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+
+  p {
+    margin: 0 0 var(--space-2xs);
+  }
+}
+
+.uncopied-message {
+  background: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  color: var(--color-ink);
+  padding: var(--space-xs);
+  white-space: pre-wrap;
+}

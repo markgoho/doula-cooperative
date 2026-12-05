@@ -80,6 +80,14 @@ export interface OutreachSender {
 export interface SentOutreach {
   outreach: ReferralOutreach;
   contact: ReferralContact;
+  /** Whether you were emailed a copy of your message; the co-op keeps none. */
+  copySent: boolean;
+  warning?: string;
+}
+
+/** A sent Outreach as the composer reports it, with the message you wrote. */
+export interface ComposedOutreach extends SentOutreach {
+  message: string;
 }
 
 /**

@@ -156,6 +156,7 @@ const SENDER = {
 const SENT = {
   outreach: { sentAt: '2026-11-20T15:30:00.000Z' },
   contact: { fullName: 'Maya Lopez', email: 'maya@example.com', phone: '555-0100' },
+  copySent: true,
 };
 
 /** The Coordinator-only Responses panel. */
@@ -225,7 +226,7 @@ describe('ReferralDetail pane', () => {
       const text = (message as HTMLTextAreaElement).value;
       expect(text).toMatch(/^Hi Maya,/);
       expect(text).toContain("I'm Dana Doula, a doula with the Rochester Doula Cooperative.");
-      expect(text).toContain('birth, postpartum support around Apr 12, 2027');
+      expect(text).toContain('birth, postpartum support, with a due date around Apr 12, 2027, and');
       expect(text).toContain(
         'You can read more about me here: https://doulacooperative.com/doulas/dana-doula/',
       );
@@ -246,7 +247,7 @@ describe('ReferralDetail pane', () => {
       await setup({ referral: withSender() });
       await screen.findByRole('textbox', { name: 'Message to Maya' });
       expect(screen.getByText(/Sent from/)).toHaveTextContent(
-        'Sent from Dana Doula via Doula Cooperative. Replies go to dana@example.com, and you get a copy by BCC. You can send Outreach once per referral',
+        'Sent from Dana Doula via Doula Cooperative. Replies go to dana@example.com, and we email you a copy. You can send Outreach once per referral',
       );
     });
 
@@ -291,6 +292,25 @@ describe('ReferralDetail pane', () => {
       expect(screen.queryByRole('textbox')).toBeNull();
       expect(screen.queryByRole('button', { name: 'Send Outreach' })).toBeNull();
       expect(listRefresh.version()).toBe(1);
+      expect(screen.queryByText(/couldn't email you a copy/)).toBeNull();
+    });
+
+    it("keeps your message on screen when its emailed copy couldn't be sent", async () => {
+      const { user, sendOutreach } = await setup({ referral: withSender() });
+      sendOutreach.mockResolvedValueOnce({
+        ...SENT,
+        copySent: false,
+        warning: "Your Outreach was sent, but we couldn't email you a copy.",
+      });
+      const message = await screen.findByRole('textbox', { name: 'Message to Maya' });
+      await user.clear(message);
+      await user.type(message, 'Hello Maya, I would love to help.');
+      await user.click(screen.getByRole('button', { name: 'Send Outreach' }));
+
+      const alert = await screen.findByRole('alert');
+      expect(alert).toHaveTextContent("Your Outreach was sent, but we couldn't email you a copy.");
+      expect(alert).toHaveTextContent('Hello Maya, I would love to help.');
+      expect(screen.getByRole('heading', { name: 'Maya Lopez' })).toBeVisible();
     });
 
     it('shows a failed send with your message kept, and lets you retry', async () => {

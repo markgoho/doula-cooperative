@@ -187,6 +187,7 @@ describe('Referral inbox routing', () => {
     sendOutreach.mockResolvedValue({
       outreach: { sentAt },
       contact: { fullName: 'Maya Lopez', email: 'maya@example.com', phone: '555-0100' },
+      copySent: true,
     });
     listReferrals.mockResolvedValue({
       referrals: [{ ...ROCHESTER, responseCount: 1, outreach: { sentAt } }, BUFFALO],

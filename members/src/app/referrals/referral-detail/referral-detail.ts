@@ -9,6 +9,7 @@ import {
   Injector,
   input,
   resource,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -25,7 +26,7 @@ import { ReferralListRefresh } from '../referral-list-refresh';
 import { ReferralOutcomeControl } from '../referral-outcome-control/referral-outcome-control';
 import { ReferralOutreachComposer } from '../referral-outreach-composer/referral-outreach-composer';
 import { ReferralResponsesPanel } from '../referral-responses-panel/referral-responses-panel';
-import type { ReferralOutcomeState, SentOutreach } from '../referral.types';
+import type { ComposedOutreach, ReferralOutcomeState } from '../referral.types';
 import { getRelativeTime } from '../referral.utilities';
 import { ReferralsService } from '../../services/referrals.service';
 
@@ -61,6 +62,14 @@ export class ReferralDetail {
     params: () => ({ id: this.id() }),
     loader: ({ params }) => this.cache.load(params.id),
   });
+
+  /**
+   * Your message, kept on screen when its emailed copy failed: the co-op
+   * stores no message bodies, so this is your only chance to save it.
+   * Kept per Referral for this visit.
+   */
+  private uncopiedById = signal<Record<string, { warning: string; message: string }>>({});
+  protected uncopiedOutreach = computed(() => this.uncopiedById()[this.id()]);
 
   /** The selected Referral, shown at once when cached while a fresh copy loads. */
   private referral = computed(() => this.cache.get(this.id()));
@@ -103,9 +112,22 @@ export class ReferralDetail {
   });
 
   /** Reveal the contact details in place and refresh the list row. */
-  protected onOutreachSent({ outreach, contact }: SentOutreach): void {
+  protected onOutreachSent({
+    outreach,
+    contact,
+    copySent,
+    warning,
+    message,
+  }: ComposedOutreach): void {
     const referral = this.referral();
     if (!referral) return;
+    if (!copySent) {
+      const uncopied = {
+        warning: warning ?? "We couldn't email you a copy of your Outreach.",
+        message,
+      };
+      this.uncopiedById.update((byId) => ({ ...byId, [this.id()]: uncopied }));
+    }
     const updated = {
       ...referral,
       outreach,

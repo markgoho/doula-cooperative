@@ -281,11 +281,16 @@ export const SendOutreachBodySchema = t.Object({
 });
 
 /**
- * Outreach accepted: the sent time and the now-revealed contact details.
+ * Outreach accepted: the sent time, the now-revealed contact details, and
+ * whether the Member's copy of the message was emailed.
  */
 export const SendOutreachResponseSchema = t.Object({
   outreach: OwnOutreachSchema,
   contact: ReferralContactSchema,
+  copySent: t.Boolean({
+    description: "Whether Mailgun accepted the Member's copy of the Outreach",
+  }),
+  warning: t.Optional(t.String()),
 });
 
 export type SendOutreachResponse = Static<typeof SendOutreachResponseSchema>;
