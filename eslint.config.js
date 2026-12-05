@@ -14,6 +14,7 @@ export default defineConfig([
       ".angular/**",
       "members/**",
       "admin/**",
+      ".claude/**",
       "firebase-debug.log",
       "firestore-debug.log",
       "functions/lib/**",
