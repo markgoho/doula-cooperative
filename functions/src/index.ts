@@ -17,6 +17,7 @@ import { MAILERLITE_SECRETS } from "./constants/mailerlite-secrets.js";
 import { MAILGUN_SECRETS } from "./constants/mailgun-secrets.js";
 import { PIRSCH_SECRETS } from "./constants/pirsch.js";
 import { PROFILE_SECRETS } from "./constants/profile-secrets.js";
+import { FUNCTIONS_REGION } from "./constants/region.js";
 import { STRIPE_SECRETS } from "./constants/stripe.js";
 
 // Initialize only if not already initialized
@@ -29,6 +30,7 @@ if (getApps().length === 0) {
 // Members APIs (members.doulacooperative.com)
 export const membersApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     // The Referral list reads every Referral's responses; 256MiB ran out.
     memory: "512MiB",
@@ -43,6 +45,7 @@ export const membersApi = onRequest(
 // Admin Members APIs (members.doulacooperative.com)
 export const adminMembersApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     secrets: [
       ...STRIPE_SECRETS,
@@ -61,7 +64,7 @@ export const adminMembersApi = onRequest(
 
 // Analytics API (members.doulacooperative.com)
 export const analyticsApi = onRequest(
-  { invoker: "public", secrets: [...PIRSCH_SECRETS] },
+  { region: FUNCTIONS_REGION, invoker: "public", secrets: [...PIRSCH_SECRETS] },
   async (request, response) => {
     const { handleAnalyticsApi } = await import("./analytics-api/handler.js");
     await handleAnalyticsApi(request, response);
@@ -70,7 +73,7 @@ export const analyticsApi = onRequest(
 
 // Admin Match Requests API (members.doulacooperative.com)
 export const adminMatchRequestsApi = onRequest(
-  { invoker: "public" },
+  { region: FUNCTIONS_REGION, invoker: "public" },
   async (request, response) => {
     const { handleAdminMatchRequestsApi } =
       await import("./admin-match-requests-api/handler.js");
@@ -80,7 +83,7 @@ export const adminMatchRequestsApi = onRequest(
 
 // Admin Settings API (admin.doulacooperative.com)
 export const adminSettingsApi = onRequest(
-  { invoker: "public" },
+  { region: FUNCTIONS_REGION, invoker: "public" },
   async (request, response) => {
     const { handleAdminSettingsApi } =
       await import("./admin-settings-api/handler.js");
@@ -90,7 +93,7 @@ export const adminSettingsApi = onRequest(
 
 // Admin Messages API (members.doulacooperative.com)
 export const adminMessagesApi = onRequest(
-  { invoker: "public" },
+  { region: FUNCTIONS_REGION, invoker: "public" },
   async (request, response) => {
     const { handleAdminMessagesApi } =
       await import("./admin-messages-api/handler.js");
@@ -101,6 +104,7 @@ export const adminMessagesApi = onRequest(
 // Admin Unclaimed Profiles API (members.doulacooperative.com)
 export const adminUnclaimedProfilesApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     secrets: [...MAILGUN_SECRETS, ...MAILERLITE_SECRETS, ...PROFILE_SECRETS],
   },
@@ -114,6 +118,7 @@ export const adminUnclaimedProfilesApi = onRequest(
 // Profiles API (members.doulacooperative.com)
 export const profilesApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     secrets: [...PROFILE_SECRETS, ...IMAGEKIT_SECRETS, ...MAILGUN_SECRETS],
   },
@@ -125,7 +130,11 @@ export const profilesApi = onRequest(
 
 // Forms API (doulacooperative.com)
 export const formsApi = onRequest(
-  { invoker: "public", secrets: ["RECAPTCHA_SECRET_KEY", "MAILGUN_API_KEY"] },
+  {
+    region: FUNCTIONS_REGION,
+    invoker: "public",
+    secrets: ["RECAPTCHA_SECRET_KEY", "MAILGUN_API_KEY"],
+  },
   async (request, response) => {
     const { handleFormsApi } = await import("./forms-api/handler.js");
     await handleFormsApi(request, response);
@@ -135,6 +144,7 @@ export const formsApi = onRequest(
 // Stripe Webhook API (doulacooperative.com)
 export const stripeWebhookApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     secrets: [
       ...STRIPE_SECRETS,
@@ -153,6 +163,7 @@ export const stripeWebhookApi = onRequest(
 // Profile Webhook API (doulacooperative.com)
 export const profileWebhookApi = onRequest(
   {
+    region: FUNCTIONS_REGION,
     invoker: "public",
     secrets: ["DEPLOY_WEBHOOK_SECRET", "MAILGUN_API_KEY"],
   },
@@ -166,6 +177,7 @@ export const profileWebhookApi = onRequest(
 // Referral Notification: email Members when a Match Request is created
 export const referralNotification = onDocumentCreated(
   {
+    region: FUNCTIONS_REGION,
     // `{matchRequestId}` is a Firestore path wildcard, not interpolation
     // eslint-disable-next-line unicorn/no-incorrect-template-string-interpolation
     document: `${MATCH_REQUESTS_COLLECTION}/{matchRequestId}`,
@@ -185,6 +197,7 @@ export const referralNotification = onDocumentCreated(
 // No-Outreach Alert: daily sweep emailing Admins about unanswered Referrals
 export const noOutreachAlertSweep = onSchedule(
   {
+    region: FUNCTIONS_REGION,
     schedule: "every day 09:00",
     timeZone: "America/New_York",
     secrets: [...MAILGUN_SECRETS],

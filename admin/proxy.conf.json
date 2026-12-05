@@ -1,36 +1,36 @@
 {
   "/api/admin/messages": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/adminMessagesApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/adminMessagesApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/admin/unclaimed-profiles": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/adminUnclaimedProfilesApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/adminUnclaimedProfilesApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/admin/match-requests": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/adminMatchRequestsApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/adminMatchRequestsApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/admin/settings": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/adminSettingsApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/adminSettingsApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/admin/members": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/adminMembersApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/adminMembersApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/analytics": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/analyticsApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/analyticsApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/profiles": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/profilesApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/profilesApi",
     "secure": false,
     "changeOrigin": true
   }

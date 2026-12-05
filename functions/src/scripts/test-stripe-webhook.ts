@@ -14,7 +14,7 @@
  *   --email <email>       Email address for test user (required unless --use-stripe-cli)
  *   --name <name>         Customer name (optional)
  *   --use-stripe-cli      Use Stripe CLI to trigger real event instead of mock
- *   --webhook-url <url>   Custom webhook URL (default: localhost:5001/PROJECT/us-central1/stripeWebhook)
+ *   --webhook-url <url>   Custom webhook URL (default: localhost:5001/PROJECT/us-east4/stripeWebhook)
  *
  * Requirements:
  *   - Firebase emulators must be running (Auth, Firestore, Functions)
@@ -37,7 +37,7 @@ const customWebhookUrl =
 // Default webhook URL for emulator
 const DEFAULT_WEBHOOK_URL =
   customWebhookUrl ??
-  "http://localhost:5001/doula-cooperative-test/us-central1/stripeWebhook";
+  "http://localhost:5001/doula-cooperative-test/us-east4/stripeWebhook";
 
 /**
  * Generate a mock Stripe checkout.session.completed event

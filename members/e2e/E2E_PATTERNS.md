@@ -144,7 +144,7 @@ Firebase Functions in the emulator use this URL pattern:
 http://localhost:5001/<project-id>/<region>/<function-name>
 ```
 
-For this project: `http://localhost:5001/doula-cooperative/us-central1/functionName`
+For this project: `http://localhost:5001/doula-cooperative/us-east4/functionName`
 
 ## Page Object Model Pattern
 

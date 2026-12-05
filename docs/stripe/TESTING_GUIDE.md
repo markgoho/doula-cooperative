@@ -713,7 +713,7 @@ firebase emulators:start
 
 # Terminal 2: Forward webhooks from your sandbox to local emulator
 # Note: You'll need to authenticate with your sandbox
-stripe listen --forward-to http://localhost:5001/YOUR-PROJECT/us-central1/stripeWebhook
+stripe listen --forward-to http://localhost:5001/YOUR-PROJECT/us-east4/stripeWebhook
 
 # Terminal 3: Trigger test events (these will use your sandbox data)
 stripe trigger checkout.session.completed

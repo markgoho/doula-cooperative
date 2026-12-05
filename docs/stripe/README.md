@@ -93,7 +93,7 @@ bun start
 cd functions && bun test stripe-webhook.test.ts
 
 # Forward webhooks to local function
-stripe listen --forward-to http://localhost:5001/PROJECT/us-central1/stripeWebhook
+stripe listen --forward-to http://localhost:5001/PROJECT/us-east4/stripeWebhook
 ```
 
 ### Test Data Cleanup

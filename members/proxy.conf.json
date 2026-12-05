@@ -1,11 +1,11 @@
 {
   "/api/members": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/membersApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/membersApi",
     "secure": false,
     "changeOrigin": true
   },
   "/api/profiles": {
-    "target": "http://localhost:5001/doula-cooperative/us-central1/profilesApi",
+    "target": "http://localhost:5001/doula-cooperative/us-east4/profilesApi",
     "secure": false,
     "changeOrigin": true
   }

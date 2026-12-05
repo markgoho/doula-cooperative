@@ -139,7 +139,7 @@ npm run build
 firebase deploy --only functions:stripeWebhook
 ```
 
-After deployment, note the function URL from the output (e.g., `https://us-central1-your-project.cloudfunctions.net/stripeWebhook`)
+After deployment, note the function URL from the output (e.g., `https://us-east4-your-project.cloudfunctions.net/stripeWebhook`)
 
 ### 4. Configure Stripe Secrets
 
@@ -158,7 +158,7 @@ firebase functions:secrets:set STRIPE_API_KEY
 2. Click **Add endpoint**
 3. Set **Endpoint URL** to your deployed function URL:
    ```
-   https://us-central1-your-project.cloudfunctions.net/stripeWebhook
+   https://us-east4-your-project.cloudfunctions.net/stripeWebhook
    ```
 4. Select **Events to send:**
    - Check `checkout.session.completed`
@@ -198,7 +198,7 @@ For local development with emulators:
 stripe login
 
 # Forward webhooks to local emulator
-stripe listen --forward-to http://localhost:5001/your-project/us-central1/stripeWebhook
+stripe listen --forward-to http://localhost:5001/your-project/us-east4/stripeWebhook
 
 # In another terminal, trigger a test event
 stripe trigger checkout.session.completed
@@ -299,7 +299,7 @@ The current implementation handles initial purchase. Future enhancements could i
 Use Stripe CLI to forward webhooks:
 
 ```bash
-stripe listen --forward-to http://localhost:5001/your-project/us-central1/stripeWebhook
+stripe listen --forward-to http://localhost:5001/your-project/us-east4/stripeWebhook
 ```
 
 ## Security Considerations
