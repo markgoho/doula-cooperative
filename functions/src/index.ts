@@ -208,6 +208,3 @@ export const noOutreachAlertSweep = onSchedule(
     await handleNoOutreachAlertSweep();
   },
 );
-
-// Legacy alias for backward compatibility during migration
-export const api = membersApi;
