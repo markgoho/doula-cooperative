@@ -101,7 +101,7 @@
 </section>
 
 <style lang="scss">
-  // Port of admin/src/app/admin/users/admin-table-shared.scss (the parts this table uses).
+  // Table styles ported from the Angular admin-table-shared.scss (the parts this table uses).
   .unclaimed-section {
     overflow-x: auto;
     background: var(--color-surface);
