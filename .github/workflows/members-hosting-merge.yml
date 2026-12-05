@@ -11,6 +11,7 @@ on:
     paths:
       - "members/**"
       - "portal-styles/**"
+      - "firebase.json"
       - ".github/workflows/members-hosting-merge.yml"
 jobs:
   lint:

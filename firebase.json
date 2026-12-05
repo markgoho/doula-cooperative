@@ -31,15 +31,24 @@
       "rewrites": [
         {
           "source": "/api/forms{,/**}",
-          "function": "formsApi"
+          "function": {
+            "functionId": "formsApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/stripe{,/**}",
-          "function": "stripeWebhookApi"
+          "function": {
+            "functionId": "stripeWebhookApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/profile-webhook{,/**}",
-          "function": "profileWebhookApi"
+          "function": {
+            "functionId": "profileWebhookApi",
+            "region": "us-east4"
+          }
         }
       ],
       "headers": [
@@ -593,11 +602,17 @@
       "rewrites": [
         {
           "source": "/api/profiles{,/**}",
-          "function": "profilesApi"
+          "function": {
+            "functionId": "profilesApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/members{,/**}",
-          "function": "membersApi"
+          "function": {
+            "functionId": "membersApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "**",
@@ -612,31 +627,52 @@
       "rewrites": [
         {
           "source": "/api/admin/messages{,/**}",
-          "function": "adminMessagesApi"
+          "function": {
+            "functionId": "adminMessagesApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/admin/unclaimed-profiles{,/**}",
-          "function": "adminUnclaimedProfilesApi"
+          "function": {
+            "functionId": "adminUnclaimedProfilesApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/admin/match-requests{,/**}",
-          "function": "adminMatchRequestsApi"
+          "function": {
+            "functionId": "adminMatchRequestsApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/admin/settings{,/**}",
-          "function": "adminSettingsApi"
+          "function": {
+            "functionId": "adminSettingsApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/admin/members{,/**}",
-          "function": "adminMembersApi"
+          "function": {
+            "functionId": "adminMembersApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/analytics{,/**}",
-          "function": "analyticsApi"
+          "function": {
+            "functionId": "analyticsApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "/api/profiles{,/**}",
-          "function": "profilesApi"
+          "function": {
+            "functionId": "profilesApi",
+            "region": "us-east4"
+          }
         },
         {
           "source": "**",

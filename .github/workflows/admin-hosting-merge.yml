@@ -11,6 +11,7 @@ on:
     paths:
       - "admin/**"
       - "portal-styles/**"
+      - "firebase.json"
       - ".github/workflows/admin-hosting-merge.yml"
 jobs:
   lint:
