@@ -31,6 +31,7 @@ yarn-error.log
 # Playwright
 /test-results
 /playwright-report
+/playwright-report-svelte
 
 # Miscellaneous
 /.angular/cache
