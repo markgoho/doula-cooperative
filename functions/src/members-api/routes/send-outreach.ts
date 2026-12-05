@@ -265,7 +265,7 @@ export async function sendOutreachLogic({
             outreachEmail: email,
             memberEmail,
             requesterFirstName: toFirstName(document.name),
-            referralUrl: `${MEMBERS_APP_URL}/referrals/open/${encodeURIComponent(requestId)}`,
+            referralUrl: `${MEMBERS_APP_URL}/referrals/my-outreach/${encodeURIComponent(requestId)}`,
           }),
         },
         logger,

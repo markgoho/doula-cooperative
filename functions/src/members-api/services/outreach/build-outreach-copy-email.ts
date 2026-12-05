@@ -23,7 +23,7 @@ export function buildOutreachCopyEmail({
 }): EmailMessage {
   const requester = requesterFirstName || "the requester";
   const subject = outreachEmail.subject ?? "";
-  const note = `This is your copy of the Outreach you sent to ${requester}. Their contact details are in the member portal.`;
+  const note = `This is your copy of the Outreach you sent to ${requester}. Their contact details are in the member portal; replies to this email aren't read.`;
 
   return {
     from: `Doula Cooperative <${NO_REPLY_EMAIL}>`,

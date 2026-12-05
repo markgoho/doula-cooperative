@@ -466,7 +466,7 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       expect(copy.subject).toBe("Your copy: Outreach to Jane");
       expect(copy.text).toContain(String(sentEmail().text));
       expect(copy.text).toContain(
-        `https://members.doulacooperative.com/referrals/open/${REQUEST_ID}`,
+        `https://members.doulacooperative.com/referrals/my-outreach/${REQUEST_ID}`,
       );
       for (const part of [copy.text, copy.html]) {
         expect(part).not.toContain("jane@example.com");
@@ -558,6 +558,19 @@ describe("POST /:memberId/referrals/:requestId/outreach", () => {
       expect(mockAdminEmail).toHaveBeenCalledTimes(1);
       const [parameters] = mockAdminEmail.mock.calls[0] ?? [];
       expect(parameters?.message.subject).toContain("Outreach copy not sent");
+    });
+  });
+
+  describe("The member record has no email address", () => {
+    it("sends the copy to the email they signed in with", async () => {
+      const { testApp, request, copyEmail } = setup({
+        member: makeMember({ email: " " }),
+      });
+      const response = await handleRequest(testApp, request);
+      expect(response.status).toBe(201);
+      const body = (await response.json()) as SuccessBody;
+      expect(body.copySent).toBe(true);
+      expect(copyEmail().to).toBe("test@example.com");
     });
   });
 
