@@ -83,7 +83,7 @@ test.describe('Referral inbox', () => {
   }) => {
     await mockReferrals(page);
 
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     await expect(page).toHaveURL(/\/referrals\/open\/req-1$/);
     await expect(page.getByRole('heading', { name: 'Maya · Rochester, NY' })).toBeVisible();
@@ -112,7 +112,7 @@ test.describe('Referral inbox', () => {
   }) => {
     await mockReferrals(page);
 
-    await page.goto('/referrals/req-old');
+    await page.goto('/referrals/open/req-old');
 
     await expect(
       page.getByRole('heading', { name: 'This referral is no longer open' }),
@@ -125,7 +125,7 @@ test.describe('Referral inbox', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await mockReferrals(page);
 
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     const row = page.getByRole('link', { name: /Rochester, NY/ });
     const heading = page.getByRole('heading', { name: 'Maya · Rochester, NY' });

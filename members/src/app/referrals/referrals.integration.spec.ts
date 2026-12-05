@@ -40,7 +40,6 @@ const ROUTES: Routes = [
           { path: ':id', component: ReferralDetail },
         ],
       },
-      { path: ':id', redirectTo: 'open/:id' },
     ],
   },
 ];
@@ -139,16 +138,6 @@ describe('Referral inbox routing', () => {
     expect(screen.getByRole('link', { name: 'My Outreach (0)' })).toHaveAttribute(
       'aria-current',
       'page',
-    );
-  });
-
-  it('lands a legacy /referrals/:id link on the Open filter with that Referral selected', async () => {
-    const { router } = await setup({ url: '/referrals/req-2' });
-    expect(router.url).toBe('/referrals/open/req-2');
-    expect(await screen.findByRole('heading', { name: 'Ana · Buffalo, NY' })).toBeVisible();
-    expect(screen.getByRole('link', { name: /Buffalo, NY/ })).toHaveAttribute(
-      'href',
-      '/referrals/open/req-2',
     );
   });
 

@@ -122,8 +122,6 @@ export const routes: Routes = [
           },
         ],
       },
-      // Referral Notification emails link to /referrals/:id.
-      { path: ':id', redirectTo: 'open/:id' },
     ],
   },
 

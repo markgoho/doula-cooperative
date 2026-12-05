@@ -283,7 +283,7 @@ describe("handleReferralNotification", () => {
       expect(html).toContain("Birth Doula, Postpartum Doula");
       expect(html).toContain("Rochester, NY");
       expect(html).toContain(
-        `https://members.doulacooperative.com/referrals/${MATCH_REQUEST_ID}`,
+        `https://members.doulacooperative.com/referrals/open/${MATCH_REQUEST_ID}`,
       );
       expect(html).toContain(
         "You're getting this because you're a Doula Cooperative member.",

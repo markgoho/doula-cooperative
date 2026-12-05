@@ -88,7 +88,7 @@ test.describe('Referral Outcome', () => {
     authenticatedUserPage: page,
   }) => {
     const { saved } = await mockOutcome(page);
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     const row = page.getByRole('link', { name: /Rochester, NY/ });
     await expect(row).toContainText('You reached out · Record outcome');
@@ -128,7 +128,7 @@ test.describe('Referral Outcome', () => {
     authenticatedUserPage: page,
   }) => {
     const { saved } = await mockOutcome(page, { failFirstSave: true });
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     await page.getByRole('button', { name: 'Not hired' }).click();
     await expect(page.getByRole('alert')).toHaveText(

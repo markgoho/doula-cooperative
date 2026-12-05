@@ -36,7 +36,7 @@ export function buildReferralNotification({
   const dueMonth = formatDueMonth(estimatedDueDate);
   const area = formatZipArea(zipcode);
   const isSpanishPreferred = locale === "es";
-  const referralUrl = `${MEMBERS_APP_URL}/referrals/${encodeURIComponent(matchRequestId)}`;
+  const referralUrl = `${MEMBERS_APP_URL}/referrals/open/${encodeURIComponent(matchRequestId)}`;
   const membershipUrl = `${MEMBERS_APP_URL}/membership`;
   const subjectSuffix = isSpanishPreferred ? " · Spanish" : "";
   const spanishLine = isSpanishPreferred

@@ -91,7 +91,7 @@ test.describe('Referral Outreach', () => {
     authenticatedUserPage: page,
   }) => {
     const { sentMessages } = await mockOutreach(page);
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     const message = page.getByRole('textbox', { name: 'Message to Maya' });
     await expect(message).toHaveValue(/^Hi Maya,/);
@@ -121,7 +121,7 @@ test.describe('Referral Outreach', () => {
     authenticatedUserPage: page,
   }) => {
     const { sentMessages } = await mockOutreach(page, { failFirstSend: true });
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     await page.getByRole('button', { name: 'Send Outreach' }).click();
     await expect(page.getByRole('alert')).toHaveText(
@@ -136,7 +136,7 @@ test.describe('Referral Outreach', () => {
 
   test('an empty message is not sent', async ({ authenticatedUserPage: page }) => {
     const { sentMessages } = await mockOutreach(page);
-    await page.goto('/referrals/req-1');
+    await page.goto('/referrals/open/req-1');
 
     await page.getByRole('textbox', { name: 'Message to Maya' }).fill('');
     await page.getByRole('button', { name: 'Send Outreach' }).click();
