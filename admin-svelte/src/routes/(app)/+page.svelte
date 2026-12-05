@@ -1,5 +1,10 @@
 <script lang="ts">
-  import NotMigrated from '#lib/components/NotMigrated.svelte';
+  import { settingsApi } from '#lib/api/settings-api.ts';
+  import { getAdmin } from '#lib/context/get-admin.ts';
+  import Dashboard from '#lib/dashboard/Dashboard.svelte';
+  import { apiDashboardCounts } from '#lib/dashboard/api-dashboard-counts.ts';
+
+  const { request } = getAdmin();
 </script>
 
-<NotMigrated title="Dashboard" />
+<Dashboard loadCounts={apiDashboardCounts(request)} settings={settingsApi(request)} />

@@ -1,5 +1,9 @@
 <script lang="ts">
-  import NotMigrated from '#lib/components/NotMigrated.svelte';
+  import { membersApi } from '#lib/api/members-api.ts';
+  import { getAdmin } from '#lib/context/get-admin.ts';
+  import Members from '#lib/members/Members.svelte';
+
+  const { request } = getAdmin();
 </script>
 
-<NotMigrated title="Members" />
+<Members api={membersApi(request)} />

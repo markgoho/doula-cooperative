@@ -80,7 +80,7 @@ test.describe('Admin Unclaimed Profiles', () => {
     await expect(headerStats).toContainText('Total Unclaimed: 3');
 
     // === Unclaimed Profiles Table Structure ===
-    const unclaimedTable = authenticatedAdminPage.locator('app-unclaimed-profiles-table table');
+    const unclaimedTable = authenticatedAdminPage.locator('.unclaimed-section table');
     await expect(unclaimedTable).toBeVisible();
 
     // Check table headers

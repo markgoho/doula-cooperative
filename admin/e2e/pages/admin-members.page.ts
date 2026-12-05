@@ -51,9 +51,8 @@ export class AdminMembersPage {
     // Header stats container - use CSS class since no better semantic selector available
     this.headerStats = page.locator('.header-stats');
 
-    // Members table - use Angular component selector for reliable scoping
-    // This targets the active-members-table component specifically
-    const activeMembersTable = page.locator('app-active-members-table');
+    // Members table section - CSS class, the same in the Angular and Svelte apps
+    const activeMembersTable = page.locator('.members-section');
     this.membersTable = activeMembersTable.getByRole('table');
     this.membersTableHeaders = this.membersTable.getByRole('columnheader');
     this.membersTableRows = this.membersTable

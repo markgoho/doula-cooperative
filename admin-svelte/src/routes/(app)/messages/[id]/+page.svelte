@@ -1,5 +1,11 @@
 <script lang="ts">
-  import NotMigrated from '#lib/components/NotMigrated.svelte';
+  import { page } from '$app/state';
+  import { messagesApi } from '#lib/api/messages-api.ts';
+  import { getAdmin } from '#lib/context/get-admin.ts';
+  import MessageDetail from '#lib/messages/MessageDetail.svelte';
+
+  const { request } = getAdmin();
+  const api = messagesApi(request);
 </script>
 
-<NotMigrated title="Message" />
+<MessageDetail {api} id={page.params.id ?? ''} />

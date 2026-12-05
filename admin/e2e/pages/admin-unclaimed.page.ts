@@ -54,8 +54,8 @@ export class AdminUnclaimedPage {
     // Header stats container - use CSS class since no better semantic selector available
     this.headerStats = page.locator('.header-stats');
 
-    // Profiles table - use Angular component selector for reliable scoping
-    const unclaimedProfilesTable = page.locator('app-unclaimed-profiles-table');
+    // Profiles table section - CSS class, the same in the Angular and Svelte apps
+    const unclaimedProfilesTable = page.locator('.unclaimed-section');
     this.profilesTable = unclaimedProfilesTable.getByRole('table');
     this.profilesTableHeaders = this.profilesTable.getByRole('columnheader');
     this.profilesTableRows = this.profilesTable

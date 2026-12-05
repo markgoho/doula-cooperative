@@ -1,5 +1,9 @@
 <script lang="ts">
-  import NotMigrated from '#lib/components/NotMigrated.svelte';
+  import Analytics from '#lib/analytics/Analytics.svelte';
+  import { cachedAnalyticsApi } from '#lib/analytics/cached-analytics-api.ts';
+  import { getAdmin } from '#lib/context/get-admin.ts';
+
+  const { request } = getAdmin();
 </script>
 
-<NotMigrated title="Analytics" />
+<Analytics api={cachedAnalyticsApi(request)} />

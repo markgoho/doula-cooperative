@@ -1,5 +1,9 @@
 <script lang="ts">
-  import NotMigrated from '#lib/components/NotMigrated.svelte';
+  import { unclaimedApi } from '#lib/api/unclaimed-api.ts';
+  import { getAdmin } from '#lib/context/get-admin.ts';
+  import UnclaimedProfiles from '#lib/unclaimed/UnclaimedProfiles.svelte';
+
+  const { request } = getAdmin();
 </script>
 
-<NotMigrated title="Unclaimed Profiles" />
+<UnclaimedProfiles api={unclaimedApi(request)} />
