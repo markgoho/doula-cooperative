@@ -25,13 +25,13 @@
   "main": "lib/index.js",
   "dependencies": {
     "@elysiajs/node": "^1.2.0",
-    "@imagekit/nodejs": "^7.10.0",
-    "@mailerlite/mailerlite-nodejs": "^1.6.0",
-    "elysia": "^1.4.29",
-    "firebase-admin": "^14.2.0",
+    "@imagekit/nodejs": "^7.15.0",
+    "@mailerlite/mailerlite-nodejs": "^1.10.0",
+    "elysia": "^1.4.32",
+    "firebase-admin": "^14.5.1",
     "firebase-functions": "^7.4.0",
     "mailgun.js": "^13.3.0",
-    "octokit": "^5.0.3",
+    "octokit": "^5.0.7",
     "stripe": "^20.1.0",
     "zipcodes": "^8.0.0"
   },
