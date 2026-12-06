@@ -8,7 +8,7 @@ Multi-platform doula cooperative website:
 
 - **Firebase Backend**: Cloud Functions (TypeScript), Firestore, Authentication
 - **Hugo Static Site**: Main public website with doula directory
-- **Angular Members App**: Member dashboard and self-service
+- **SvelteKit Members App**: Member dashboard and self-service
 - **SvelteKit Admin App**: Cooperative administration app served at admin.doulacooperative.com
 - **Bun**: Primary package manager, except `functions/`
 - **npm for `functions/`**: install with `npm install`/`npm ci` and keep only `package-lock.json`. Never run `bun install` or `bun add` there; a `bun.lock` makes Cloud Build use the bun buildpack and fail the deploy. `bun test` and `bun run <script>.ts` are fine
@@ -16,12 +16,12 @@ Multi-platform doula cooperative website:
 ## Development Commands
 
 ```bash
-# Start all services (emulators, functions, Angular Members, SvelteKit Admin, Hugo)
+# Start all services (emulators, functions, SvelteKit Members and Admin, Hugo)
 bun start
 
 # Individual services
 bun run hugo:dev              # Hugo dev server (localhost:1313)
-bun run members:start         # Angular Members dev server (localhost:4200)
+bun run members:start         # SvelteKit Members dev server (localhost:4200)
 bun run admin:start           # SvelteKit Admin dev server (localhost:4201)
 bun run emulators:start       # Firebase emulators (Firestore:8090, Auth:9099, Functions:5001)
 bun run functions:start       # Watch mode for TypeScript compilation
@@ -29,7 +29,7 @@ bun run functions:start       # Watch mode for TypeScript compilation
 # Build commands
 bun run build                 # Hugo production build
 bun run build:search          # Build with Pagefind search index
-cd members && bun run build   # Angular Members production build
+cd members && bun run build   # SvelteKit Members production build (members/build)
 cd admin && bun run build     # SvelteKit Admin production build (admin/build)
 cd functions && bun run build # Compile TypeScript functions
 
@@ -39,8 +39,9 @@ bun run lint:fix              # Auto-fix ESLint issues
 bun run format                # Format with Prettier
 
 # Testing
-cd members && bun run test                              # Run all Angular Members tests
-cd members && bun run test --include path/to/spec.ts    # Run specific Members test
+cd members && bun run test                              # Run all Members unit tests (Vitest)
+cd members && bunx vitest run path/to/File.spec.ts      # Run specific Members test
+cd members && bun run check                             # svelte-check (fails on warnings)
 cd admin && bun run test                                # Run all Admin unit tests (Vitest)
 cd admin && bunx vitest run path/to/File.spec.ts        # Run specific Admin test
 cd admin && bun run check                               # svelte-check (fails on warnings)
@@ -109,38 +110,16 @@ import { onCall } from "firebase-functions/https";
 - **All new features require tests** covering: authentication, input validation, business logic, error scenarios, and edge cases
 - Security utilities (XSS prevention, auth checks) require comprehensive test coverage
 
-### Angular Members App (`/members/`)
+### SvelteKit Members App (`/members/`)
 
-**Modern Angular Features**:
+Member self-service portal (port 4200 locally):
 
-- Zoneless change detection (`provideZonelessChangeDetection()`)
-- Standalone components (default, no need to specify)
-- Signal-based APIs for reactive state
-- `ChangeDetection.OnPush` for all new components
+- **Membership**: account details, newsletter and referral emails, profile slug, cancel (`/membership`)
+- **Doula Profile**: edit, image, preview (`/profile`, `/profile/image`, `/profile/preview`) and the create wizard (`/profile/create/<step>`)
+- **Referrals**: two-pane inbox (`/referrals/<filter>`, `/referrals/<filter>/<id>`; filter matcher in `src/params/`)
+- **Authentication**: `AuthGate` in the `(app)` layout (signed-in; keeps `returnUrl`) and `(auth)` layout (`/sign-in`, `/forgot-password`); `/auth-actions` (emailed Firebase action links) sits outside both gates
 
-**Key Patterns**:
-
-- Use `inject()` for dependency injection (not constructor)
-- Use signals for component properties
-- Avoid subscribing to observables in classes; use async pipe in templates
-- Never import `CommonModule`; import only explicit modules needed
-- Components never access Firebase directly; always use services
-- Router has `withComponentInputBinding()` enabled for query params
-- Tabs, list filters, and other controls that change what a page shows are child routes (links + `routerLinkActive`), never component signal state, so views are linkable and back-button navigable
-- **Use `resource` API for reactive async data loading** - See `members/RESOURCE_PATTERN.md` for detailed guide
-  - Replace manual loading/caching with declarative resource pattern
-  - Automatic reactivity when signal dependencies change
-  - Built-in loading/error state management
-
-**Testing**:
-
-- Test user behavior, not implementation details
-- Setup functions must destructure parameters in signature with defaults
-- Unit tests (`*.spec.ts`): Component behavior in isolation
-- Integration tests (`*.integration.spec.ts`): Routing flows only
-- **Firebase Timestamp in tests**: Always import from `test-utils/timestamp-mock.ts`, NEVER from `@angular/fire/firestore` (causes JIT compilation errors)
-- **userEvent timing**: Always call `userEvent.setup()` AFTER `render()` to avoid ApplicationRef destroyed warnings
-- **Shared test utilities**: Use `src/test-utils/` for shared mocks and test helpers to maintain DRY principles
+Same patterns as the Admin app below, with `getMembers()` instead of `getAdmin()`. It gives `{ session, request, member }`: `member` is the member store (signed-in user plus Member document; call `member.reload()` after a change). Area APIs take the signed-in uid or slug: `membershipApi(request, signedInUid(member))`, `profileApi(request, slug)`, `referralsApi(request, uid)`; they reject with member-facing messages. The ImageKit HEAD check uses raw `fetch`, never `request` (which carries the ID token).
 
 ### SvelteKit Admin App (`/admin/`)
 
@@ -155,7 +134,7 @@ Served at `admin.doulacooperative.com` (port 4201 locally). Contains cooperative
 - **Authentication**: Admin-only `AuthGate` in the `(app)` layout requiring `claims.admin === true` (`/sign-in`, `/forgot-password`)
 - Backward compatibility redirects from `/admin/*` to `/*`
 
-Migrated from Angular per ADR 0006 (`docs/adr/0006-migrate-angular-apps-to-sveltekit.md`). Key patterns (borrowed from troop-813's hq app):
+Both apps migrated from Angular per ADR 0006 (`docs/adr/0006-migrate-angular-apps-to-sveltekit.md`). Key patterns (borrowed from troop-813's hq app):
 
 - Svelte 5 runes, SvelteKit 3, `adapter-static` SPA (`ssr = false`); lib imports use `#lib/...` with the file extension
 - Only `src/lib/firebase.ts` imports `firebase/*`; components get a `Session` (`src/lib/session/session.ts`)
@@ -251,7 +230,7 @@ test('user can claim profile', async ({ authenticatedUserPage }) => {
 
 ## Firebase Configuration
 
-Hosting targets: `main-site` (Hugo), `members-site` (Angular Members), `admin-site` (SvelteKit Admin, `admin/build`)
+Hosting targets: `main-site` (Hugo), `members-site` (SvelteKit Members, `members/build`), `admin-site` (SvelteKit Admin, `admin/build`)
 Emulator ports: Auth:9099, Functions:5001, Firestore:8090
 
 ## Testing Accounts

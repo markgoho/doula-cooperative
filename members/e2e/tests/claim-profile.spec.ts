@@ -1,7 +1,7 @@
 import { test } from '../fixtures/regular-user-auth.fixture';
 import { expect } from '@playwright/test';
 import { MembershipPage } from '../pages/membership.page';
-import type { ApiMemberResponse } from '../../src/app/api-types/members-api.types';
+import type { ApiMemberResponse } from '../../src/lib/api-types/members-api.types';
 
 /**
  * E2E tests for claiming an unclaimed profile.

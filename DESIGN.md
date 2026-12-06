@@ -166,7 +166,7 @@ components:
 
 # Design System: Doula Cooperative public site
 
-Scope: the public Hugo site only (`hugo/`). The Angular Members App (`members/`) and Admin App (`admin/`) keep their own older look and are not described here. Recorded from the shipped CSS in `hugo/assets/css/`; token source of truth is `colors.css`, `typography.css`, `spacing.css`.
+Scope: the public Hugo site only (`hugo/`). The Members App (`members/`) and Admin App (`admin/`) keep their own older look and are not described here. Recorded from the shipped CSS in `hugo/assets/css/`; token source of truth is `colors.css`, `typography.css`, `spacing.css`.
 
 ## Overview
 

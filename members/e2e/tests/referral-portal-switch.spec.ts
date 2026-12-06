@@ -1,6 +1,6 @@
 import { test } from '../fixtures/regular-user-auth.fixture';
 import { expect, type Page } from '@playwright/test';
-import type { ApiMemberResponse } from '../../src/app/api-types/members-api.types';
+import type { ApiMemberResponse } from '../../src/lib/api-types/members-api.types';
 
 /**
  * Referral Portal v2 switch, as seen by an ordinary active member.

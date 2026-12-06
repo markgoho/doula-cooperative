@@ -26,10 +26,10 @@ export default defineConfig({
     },
   ],
 
-  // Start Angular dev server and Auth emulator
-  // - Angular connects to Auth emulator for real authentication
+  // Start the Vite dev server and Auth emulator
+  // - The app connects to the Auth emulator for real authentication
   // - API calls are mocked via Playwright page.route()
-  // - --configuration=e2e: Use empty proxy config so Playwright can intercept API calls
+  // - E2E=1: no dev proxy, so Playwright can intercept API calls
   webServer: [
     {
       // Firebase Auth emulator only (no Firestore, no Functions)
@@ -41,8 +41,8 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      // Angular dev server connecting to Auth emulator
-      command: 'cd members && ng serve --configuration=e2e',
+      // Vite dev server connecting to Auth emulator
+      command: 'cd members && E2E=1 bun run dev',
       cwd: rootDirectory,
       url: 'http://localhost:4200',
       reuseExistingServer: !process.env['CI'],

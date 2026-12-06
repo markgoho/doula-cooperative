@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: members-build
-          path: members/dist/members/browser
+          path: members/build
           retention-days: 1
 
   e2e:
@@ -111,7 +111,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: members-build
-          path: members/dist/members/browser
+          path: members/build
       - name: Deploy to Firebase preview channel
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

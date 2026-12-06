@@ -8,6 +8,9 @@
   import { ensureUniqueSlug, generateSlug } from '../utils/slug-generator';
   import { formatLongDate } from './format-long-date';
 
+  const CANCEL_NOTICE =
+    'Membership cancellation scheduled. You will remain an active member until your current billing period ends.';
+
   let {
     member,
     api,
@@ -434,10 +437,7 @@
             </dl>
 
             {#if isCanceled}
-              <p class="cancel-notice" role="status">
-                Membership cancellation scheduled. You will remain an active member until your
-                current billing period ends.
-              </p>
+              <p class="cancel-notice" role="status">{CANCEL_NOTICE}</p>
             {/if}
 
             {#if canCancelMembership}

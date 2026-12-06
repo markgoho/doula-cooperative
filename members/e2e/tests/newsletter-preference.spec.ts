@@ -1,6 +1,6 @@
 import { test } from '../fixtures/regular-user-auth.fixture';
 import { expect } from '@playwright/test';
-import type { ApiMemberResponse } from '../../src/app/api-types/members-api.types';
+import type { ApiMemberResponse } from '../../src/lib/api-types/members-api.types';
 
 /**
  * Mock member document returned by GET /api/members/:memberId.

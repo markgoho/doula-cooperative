@@ -1,7 +1,0 @@
-{
-  "version": "15.0.0",
-  "auth": {
-    "version": "15.0.0",
-    "path": "auth_export"
-  }
-}

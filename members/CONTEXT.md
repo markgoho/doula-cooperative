@@ -1,6 +1,6 @@
 # Members App
 
-Angular app for member self-service.
+SvelteKit app (static SPA, ADR 0006) for member self-service. Served at `members.doulacooperative.com`.
 
 ## Language
 

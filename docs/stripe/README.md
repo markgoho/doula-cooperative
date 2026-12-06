@@ -86,7 +86,7 @@ The membership subscription system uses Stripe Pricing Tables for payment proces
 ### Local Development
 
 ```bash
-# Start all services (emulators, Angular, Hugo)
+# Start all services (emulators, apps, Hugo)
 bun start
 
 # Run Stripe webhook tests

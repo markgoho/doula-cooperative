@@ -110,31 +110,9 @@ test('test with direct Firestore update', async ({ authenticatedPage }) => {
 
 **When to use**: Testing that UI correctly displays Firestore data changes, without testing the update mechanism itself.
 
-## Angular App Startup in E2E Tests
+## App Startup in E2E Tests
 
-The Angular dev server and Firebase emulators are automatically started by Playwright via the `webServer` configuration in `playwright.config.ts`:
-
-```typescript
-webServer: [
-  {
-    command: 'bun run emulators:e2e',  // Start emulators
-    cwd: rootDirectory,                // Run from repo root
-    url: 'http://localhost:9099',      // Wait for this to be ready
-    timeout: 60_000,
-  },
-  {
-    command: 'bun run angular:start',  // Start Angular only
-    cwd: rootDirectory,                // Run from repo root (script handles cd internally)
-    url: 'http://localhost:4200',      // Wait for this to be ready
-    timeout: 120_000,
-  },
-],
-```
-
-**Important**:
-
-- Do NOT use `bun run start` as it starts emulators + Angular + Hugo + Functions watch, causing port conflicts since emulators are started separately
-- The `angular:start` script is defined in root package.json and internally does `cd members && bun start`
+Playwright starts the Auth emulator and the Vite dev server via `webServer` in `playwright.config.ts`. The dev server runs with `E2E=1`, which turns off the `/api` proxy so `page.route()` mocks every API call.
 
 ## Firebase Emulator URLs
 

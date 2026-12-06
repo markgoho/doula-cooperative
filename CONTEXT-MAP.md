@@ -3,7 +3,7 @@
 ## Contexts
 
 - [Functions APIs](./functions/CONTEXT.md) — owns server-side workflows, Firestore writes, auth-derived access control, public form intake, admin APIs, profile APIs, and external integrations.
-- [Members App](./members/CONTEXT.md) — Angular app for member self-service.
+- [Members App](./members/CONTEXT.md) — SvelteKit app for member self-service.
 - [Admin App](./admin/CONTEXT.md) — SvelteKit app for cooperative administration (members, unclaimed profiles, match requests, messages, analytics).
 - [Hugo Static Site](./hugo/CONTEXT.md) — public website, doula directory, and static content.
 

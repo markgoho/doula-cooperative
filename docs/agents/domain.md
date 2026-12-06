@@ -7,7 +7,7 @@ How the engineering skills should consume this repo's domain documentation when 
 This is a multi-context repo. Read `CONTEXT-MAP.md` at the repo root first, then read the context file relevant to the task:
 
 - `functions/CONTEXT.md` — Firebase Functions APIs for the members app and public forms.
-- `members/CONTEXT.md` — Angular members app.
+- `members/CONTEXT.md` — SvelteKit members app.
 - `hugo/CONTEXT.md` — Hugo static website.
 
 Also read ADRs that touch the area you're about to work in:

@@ -1,8 +1,8 @@
 import { test } from '../fixtures/regular-user-auth.fixture';
 import { expect } from '@playwright/test';
-import type { ProfileData } from '../../src/app/types/profile-data';
+import type { ProfileData } from '../../src/lib/types/profile-data';
 import { EditProfilePage } from '../pages/edit-profile.page';
-import type { ApiMemberResponse } from '../../src/app/api-types/members-api.types';
+import type { ApiMemberResponse } from '../../src/lib/api-types/members-api.types';
 
 /**
  * Mock profile data matching the new Elysia API JSON response format.

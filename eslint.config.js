@@ -49,7 +49,7 @@ export default defineConfig([
   },
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
-    ignores: [".angular/**", "members/.angular/**", "eslint.config.js"],
+    ignores: [".angular/**", "eslint.config.js"],
     languageOptions: {
       parserOptions: {
         project: true,
@@ -100,24 +100,8 @@ export default defineConfig([
     },
   },
   {
-    files: ["members/**/*.spec.ts", "members/**/*.integration.spec.ts"],
-    languageOptions: {
-      parserOptions: {
-        project: "members/tsconfig.spec.json",
-      },
-    },
-  },
-  {
-    files: ["members/e2e/**/*.ts"],
-    languageOptions: {
-      parserOptions: {
-        project: "members/tsconfig.e2e.json",
-      },
-    },
-  },
-  {
     files: ["**/*.{js,jsx}"],
-    ignores: [".angular/**", "members/.angular/**", "**/.angular/**"],
+    ignores: [".angular/**", "**/.angular/**"],
     rules: {
       // Disable TypeScript-specific rules for JS files
       ...tseslint.configs.disableTypeChecked.rules,

@@ -1,36 +1,8 @@
-/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
-/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
 {
-  "extends": "../tsconfig.base.json",
-  "compileOnSave": false,
+  "extends": "$app/tsconfig",
   "compilerOptions": {
-    "esModuleInterop": true,
-    // Angular specific settings
-    "isolatedModules": true,
-    "experimentalDecorators": true,
-    "importHelpers": true,
-    "target": "ES2022",
-    "lib": ["ES2024", "DOM"],
-    "moduleResolution": "bundler",
-    "module": "preserve"
+    "strict": true,
+    "types": ["$app/types", "node"]
   },
-  "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "typeCheckHostBindings": true,
-    "strictTemplates": true
-  },
-  "files": [],
-  "references": [
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.spec.json"
-    },
-    {
-      "path": "./tsconfig.e2e.json"
-    }
-  ]
+  "include": ["src", "e2e", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
 }
