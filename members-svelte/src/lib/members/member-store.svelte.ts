@@ -1,6 +1,7 @@
 // The signed-in user and their Member document, shared by the header, the
 // verification banner and every page (replaces Angular's root AuthService +
 // MembershipService state). Create it during component init (root layout).
+import { untrack } from 'svelte';
 import type { Session, SignedInUser } from '../session/session';
 import type { Member } from '../types/member';
 
@@ -32,12 +33,15 @@ export function createMemberStore(
   let reloads = $state(0);
   let latest = 0;
 
+  // untrack: the callback may run synchronously inside this effect, and must
+  // not make it depend on uid (which would resubscribe on every sign-in/out).
   $effect(() =>
-    session.onChange((next) => {
-      user = next;
-      const nextUid = next?.uid;
-      if (nextUid !== uid) uid = nextUid;
-    }),
+    session.onChange((next) =>
+      untrack(() => {
+        user = next;
+        if (next?.uid !== uid) uid = next?.uid;
+      }),
+    ),
   );
 
   async function refreshRoleClaims(): Promise<void> {

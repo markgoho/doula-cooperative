@@ -13,9 +13,7 @@
 </script>
 
 <Header user={member.user} member={member.value} pathname={page.url.pathname} />
-{#if member.user && !member.user.emailVerified}
-  <VerificationBanner {session} />
-{/if}
+<VerificationBanner user={member.user} {session} />
 <main class="main container">
   {@render children()}
 </main>

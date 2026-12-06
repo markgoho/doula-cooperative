@@ -6,6 +6,8 @@ export interface SignedInUser {
   uid: string;
   email: string | null;
   emailVerified: boolean;
+  /** Set for accounts created at Stripe checkout (the customer's name). */
+  displayName?: string | null;
 }
 
 export interface Session {

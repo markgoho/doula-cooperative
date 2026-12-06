@@ -29,7 +29,12 @@ const firebaseConfig = {
 };
 
 function signedInUser(user: User): SignedInUser {
-  return { uid: user.uid, email: user.email, emailVerified: user.emailVerified };
+  return {
+    uid: user.uid,
+    email: user.email,
+    emailVerified: user.emailVerified,
+    displayName: user.displayName,
+  };
 }
 
 function errorCode(error: unknown): string | undefined {
